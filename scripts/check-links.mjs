@@ -46,6 +46,8 @@ if (process.argv.includes('--external')) {
     // Sem prazo, um servidor que não responde trava a conferência.
     const response = await fetch(href, { signal: AbortSignal.timeout(15000) }).catch((error) => error);
     const status = response.status ?? response.message;
+    // Os instaladores têm centenas de MB: só o status interessa.
+    await response.body?.cancel();
     console.log(status, href);
     if (status !== 200) broken.push(`externo ${status}: ${href}`);
   }

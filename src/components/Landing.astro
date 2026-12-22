@@ -5,7 +5,7 @@ import symbol from '../assets/symbol.png';
 import canvas from '../assets/canvas.png';
 import leitura from '../assets/leitura.png';
 import agente from '../assets/agente.png';
-import { LATEST_URL, REPO_URL } from '../scripts/platform.mjs';
+import { API_URL, formatSize, LATEST_URL, pickAssets, REPO_URL } from '../scripts/platform.mjs';
 
 const { t } = Astro.props;
 const shots = { leitura, agente };
@@ -29,6 +29,31 @@ const sections = [
   ['#primeira-abertura', t.nav.firstRun],
   ['#perguntas', t.nav.faq],
 ];
+
+// Links, versão e SHA-256 já saem no HTML: valem sem JavaScript e com a API fora.
+// Na CI, falhar aqui mantém no ar a publicação anterior em vez de publicar sem eles.
+const token = process.env.GITHUB_TOKEN;
+const release = await fetch(API_URL, {
+  headers: token ? { Authorization: `Bearer ${token}` } : {},
+  signal: AbortSignal.timeout(15000),
+})
+  .then((response) => (response.ok ? response.json() : {}))
+  .catch(() => ({}));
+const files = pickAssets(release);
+if (process.env.CI && !Object.keys(files).length) {
+  throw new Error('Sem a última release do GitHub: publicação cancelada.');
+}
+const version =
+  release.tag_name && release.published_at
+    ? t.download.version
+        .replace('{version}', release.tag_name)
+        .replace(
+          '{date}',
+          new Date(release.published_at).toLocaleDateString(t.lang, {
+            timeZone: 'America/Sao_Paulo',
+          }),
+        )
+    : '';
 ---
 
 <Base t={t}>
@@ -188,7 +213,14 @@ const sections = [
     <section class="section scroll-mt-4" id="baixar" aria-labelledby="t-baixar">
       <div class="wrap">
         <h2 id="t-baixar" class="h2">{t.download.title}</h2>
-        <p data-version data-template={t.download.version} hidden class="mt-2 text-muted"></p>
+        <p
+          data-version
+          data-template={t.download.version}
+          hidden={!version}
+          class="mt-2 text-muted"
+        >
+          {version}
+        </p>
         <div class="mt-8 grid items-start gap-4 lg:grid-cols-3">
           {
             t.download.cards.map((card) => (
@@ -208,18 +240,24 @@ const sections = [
                   {card.files.map(([key, label]) => (
                     <li>
                       <p class="font-medium">{label}</p>
-                      <p data-meta={key} hidden class="mt-1 text-sm wrap-anywhere text-muted" />
+                      <p
+                        data-meta={key}
+                        hidden={!files[key]}
+                        class="mt-1 text-sm wrap-anywhere text-muted"
+                      >
+                        {files[key] && `${formatSize(files[key].size, t.lang)} · ${files[key].name}`}
+                      </p>
                       <a
-                        href={LATEST_URL}
+                        href={files[key]?.url ?? LATEST_URL}
                         data-dl={key}
                         class="btn btn-ghost mt-2 w-full"
                         aria-label={`${t.download.button} ${card.name}: ${label}`}
                       >
                         {t.download.button}
                       </a>
-                      <details data-sha={key} hidden class="mt-2 text-sm text-muted">
+                      <details data-sha={key} hidden={!files[key]?.sha256} class="mt-2 text-sm text-muted">
                         <summary>{t.download.sha}</summary>
-                        <code class="mt-1 block font-mono text-xs break-all" />
+                        <code class="mt-1 block font-mono text-xs break-all">{files[key]?.sha256}</code>
                       </details>
                     </li>
                   ))}

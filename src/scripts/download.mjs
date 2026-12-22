@@ -1,5 +1,5 @@
-// Melhora os links que já funcionam sem JavaScript (todos apontam para a
-// última release). Se algo falhar aqui, eles continuam como estão.
+// Melhora os links que já funcionam sem JavaScript (o build grava os arquivos
+// da última release). Se algo falhar aqui, eles continuam como estão.
 import { API_URL, detectPlatform, formatSize, pickAssets } from './platform.mjs';
 
 const $$ = (selector) => document.querySelectorAll(selector);
@@ -42,6 +42,8 @@ if (platform === 'mobile') {
   main.hidden = true;
 } else if (platform) {
   main.textContent = JSON.parse(main.dataset.labels)[platform];
+  // Arquivo gravado no build: o botão principal baixa mesmo com a API fora.
+  main.href = document.querySelector(`[data-dl="${platform}"]`).href;
   const card = document.querySelector(`[data-card="${platform.split('-')[0]}"]`);
   card?.setAttribute('data-detected', '');
   card?.querySelector('[data-badge]')?.removeAttribute('hidden');
@@ -82,5 +84,5 @@ try {
     version.hidden = false;
   }
 } catch (error) {
-  console.info('Sem dados da release; os botões levam ao GitHub.', error.message);
+  console.info('Sem a API do GitHub; os botões usam a release gravada no build.', error.message);
 }

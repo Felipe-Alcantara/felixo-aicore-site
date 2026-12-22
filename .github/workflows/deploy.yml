@@ -1,9 +1,12 @@
 name: Deploy
 
-# Publica a página no GitHub Pages a cada push na main.
+# Publica a página no GitHub Pages a cada push na main e uma vez por dia, para os
+# links estáticos acompanharem a última release do app.
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '17 9 * * *'
   workflow_dispatch:
 
 permissions:
@@ -32,6 +35,8 @@ jobs:
       - run: npm test
 
       - run: npm run build
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
 
       - name: Links internos
         run: npm run check:links
@@ -49,3 +54,14 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # O GitHub desliga o agendamento depois de 60 dias sem atividade no repositório.
+  keepalive:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - run: gh api -X PUT repos/${{ github.repository }}/actions/workflows/deploy.yml/enable
+        env:
+          GH_TOKEN: ${{ github.token }}

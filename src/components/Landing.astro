@@ -299,9 +299,7 @@ const version =
                     <li>
                       <span set:html={step.text ?? step} />
                       {step.code && (
-                        <pre
-                          tabindex="0"
-                          class="mt-2 overflow-x-auto rounded-lg border border-line bg-ink p-3 font-mono text-xs"><code class="bg-transparent! p-0!">{step.code}</code></pre>
+                        <pre class="mt-2 rounded-lg border border-line bg-ink p-3 font-mono text-xs whitespace-pre-wrap"><code class="bg-transparent! p-0! wrap-anywhere">{step.code}</code></pre>
                       )}
                     </li>
                   ))}
@@ -312,7 +310,7 @@ const version =
                       <Image
                         src={warnings[shot.image]}
                         alt={shot.alt}
-                        class="mx-auto h-auto max-w-full rounded-lg border border-line"
+                        class:list={['mx-auto h-auto max-w-full', shot.image !== 'avisoMac' && 'rounded-lg border border-line']}
                       />
                     </a>
                     <figcaption class="mt-2 text-sm text-muted">{shot.caption}</figcaption>

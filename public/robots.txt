@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aicore.felixo.com.br/sitemap-index.xml

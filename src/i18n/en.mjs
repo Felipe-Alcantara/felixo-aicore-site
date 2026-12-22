@@ -94,7 +94,7 @@ export default {
     items: [
       [
         'Download and install',
-        'Pick your system. The first time, your computer asks for a confirmation, and we show you how.',
+        'Pick your system. The first time, your computer shows a warning, and we explain what to do.',
       ],
       [
         'Sign in to your AI account',
@@ -173,11 +173,29 @@ export default {
     systems: [
       {
         name: 'Windows',
-        see: 'a screen saying “Windows protected your PC”.',
+        see: 'a blue screen saying “Windows protected your PC”.',
         steps: [
+          'If Edge holds the download, saying the file isn’t commonly downloaded, open your downloads (Ctrl + J) and click <strong>Keep</strong>.',
           'Open the file you downloaded.',
           'On the warning screen, click <strong>More info</strong>.',
           'Click <strong>Run anyway</strong> and follow the installer.',
+        ],
+        shots: [
+          {
+            image: 'avisoEdge',
+            alt: 'Edge warning: the installer “isn’t commonly downloaded”, with the Keep and Delete buttons.',
+            caption: 'Click “Keep”.',
+          },
+          {
+            image: 'avisoWindows1',
+            alt: 'Windows warning: “Windows protected your PC”, with the More info link and the Don’t run button.',
+            caption: 'The first screen only shows “Don’t run”. Click “More info”.',
+          },
+          {
+            image: 'avisoWindows2',
+            alt: 'The same warning after More info: installer name, unknown publisher, and the Run anyway and Don’t run buttons.',
+            caption: 'The publisher shows as unknown because the app is not signed.',
+          },
         ],
         notes: [
           'If the warning comes from <strong>Smart App Control</strong> (Windows 11), there is no way to allow just this app. You can turn that feature off, but it lowers the protection of the whole computer. If you do not want that, do not install it.',
@@ -196,26 +214,30 @@ export default {
       },
       {
         name: 'macOS',
-        see: 'a warning that your Mac could not verify the app, and it does not open.',
+        see: 'a warning that “Felixo AI Core” is damaged and can’t be opened. The file is not broken: your Mac says this because the app is not signed yet.',
         steps: [
           'Open the .dmg file and drag the app to <strong>Applications</strong>.',
-          'Try to open the app and close the warning.',
-          'Open the Apple menu, <strong>System Settings</strong>, <strong>Privacy &amp; Security</strong>.',
-          'Under <strong>Security</strong>, click <strong>Open</strong> if you see it, then <strong>Open Anyway</strong>. The button is there for about an hour.',
-          'Enter your password and click <strong>OK</strong>. From then on, the app opens with a double click.',
+          'Try to open the app. On the warning, click <strong>Cancel</strong>, not Move to Trash.',
+          'Open <strong>Terminal</strong>: press Command + Space, type Terminal and press Return.',
+          {
+            text: 'Paste the line below and press Return. It removes the “downloaded from the internet” mark from this app only. No message means it worked.',
+            code: 'xattr -dr com.apple.quarantine "/Applications/Felixo AI Core.app"',
+          },
+          'Open the app again.',
         ],
-        extra: {
-          summary: 'Your Mac says the app is damaged?',
-          text: 'If you downloaded it from here, open Terminal, paste the line below and press Return. It removes the “downloaded from the internet” mark from this app only.',
-          code: 'xattr -dr com.apple.quarantine "/Applications/Felixo AI Core.app"',
-        },
-        notes: ['When you install a new version, you may need to repeat the steps.'],
-        sources: [
-          [
-            'Apple: open an app from an unknown developer',
-            'https://support.apple.com/guide/mac-help/mh40616/mac',
-          ],
+        shots: [
+          {
+            image: 'avisoMac',
+            alt: 'macOS warning: “Felixo AI Core” is damaged and can’t be opened, with the Move to Trash and Cancel buttons.',
+            caption: 'The warning on macOS. Click “Cancel”.',
+          },
         ],
+        notes: [
+          'Run the command only on an app downloaded from this page or from the project on GitHub: it turns this check off for the app.',
+          'For this warning, the “Open Anyway” button in Privacy & Security does not show up.',
+          'When you install a new version, repeat the steps.',
+        ],
+        sources: [['Apple: safely open apps', 'https://support.apple.com/en-us/102445']],
       },
       {
         name: 'Linux',

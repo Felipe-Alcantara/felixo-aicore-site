@@ -5,13 +5,22 @@ import symbol from '../assets/symbol.png';
 import canvas from '../assets/canvas.png';
 import leitura from '../assets/leitura.png';
 import agente from '../assets/agente.png';
+import avisoEdge from '../assets/aviso-edge.png';
+import avisoMac from '../assets/aviso-mac.png';
+import avisoWindows1 from '../assets/aviso-windows-1.png';
+import avisoWindows2 from '../assets/aviso-windows-2.png';
 import { API_URL, formatSize, LATEST_URL, pickAssets, REPO_URL } from '../scripts/platform.mjs';
 
 const { t } = Astro.props;
 const shots = { leitura, agente };
+// Capturas dos avisos, tiradas em máquinas limpas.
+const warnings = { avisoEdge, avisoMac, avisoWindows1, avisoWindows2 };
 // Clicar na captura abre o arquivo grande: no celular dá para aproximar.
 const full = async (src) => (await getImage({ src, width: src.width, format: 'webp' })).src;
 const canvasFull = await full(canvas);
+const warningsFull = Object.fromEntries(
+  await Promise.all(Object.entries(warnings).map(async ([name, src]) => [name, await full(src)])),
+);
 const screens = await Promise.all(
   t.screens.items.map(async (item) => ({ ...item, full: await full(shots[item.image]) })),
 );
@@ -287,9 +296,28 @@ const version =
                 </p>
                 <ol class="mt-4 list-decimal space-y-2 pl-5">
                   {system.steps.map((step) => (
-                    <li set:html={step} />
+                    <li>
+                      <span set:html={step.text ?? step} />
+                      {step.code && (
+                        <pre
+                          tabindex="0"
+                          class="mt-2 overflow-x-auto rounded-lg border border-line bg-ink p-3 font-mono text-xs"><code class="bg-transparent! p-0!">{step.code}</code></pre>
+                      )}
+                    </li>
                   ))}
                 </ol>
+                {system.shots?.map((shot) => (
+                  <figure class="mt-4">
+                    <a href={warningsFull[shot.image]} class="block">
+                      <Image
+                        src={warnings[shot.image]}
+                        alt={shot.alt}
+                        class="mx-auto h-auto max-w-full rounded-lg border border-line"
+                      />
+                    </a>
+                    <figcaption class="mt-2 text-sm text-muted">{shot.caption}</figcaption>
+                  </figure>
+                ))}
                 {system.extra && (
                   <details class="mt-4">
                     <summary class="font-medium">{system.extra.summary}</summary>

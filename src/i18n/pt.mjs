@@ -93,7 +93,7 @@ export default {
     items: [
       [
         'Baixe e instale',
-        'Escolha o seu sistema. Na primeira vez o computador pede uma confirmação, e mostramos como fazer.',
+        'Escolha o seu sistema. Na primeira vez o computador mostra um aviso, e explicamos o que fazer.',
       ],
       [
         'Entre na sua conta de IA',
@@ -168,11 +168,29 @@ export default {
     systems: [
       {
         name: 'Windows',
-        see: 'uma tela com o aviso “Windows protegeu seu computador”.',
+        see: 'uma tela azul com o aviso “Windows protegeu seu computador”.',
         steps: [
+          'Se o Edge segurar o download, dizendo que o arquivo não é baixado com frequência, abra os downloads (Ctrl + J) e clique em <strong>Manter</strong>.',
           'Abra o arquivo que você baixou.',
           'Na tela do aviso, clique em <strong>Mais informações</strong>.',
           'Clique em <strong>Executar assim mesmo</strong> e siga o instalador.',
+        ],
+        shots: [
+          {
+            image: 'avisoEdge',
+            alt: 'Aviso do Edge, em inglês: o instalador “isn’t commonly downloaded”, com os botões Keep e Delete.',
+            caption: 'No Edge em inglês. “Keep” é “Manter”.',
+          },
+          {
+            image: 'avisoWindows1',
+            alt: 'Aviso do Windows, em inglês: “Windows protected your PC”, com o link More info e o botão Don’t run.',
+            caption: 'Num Windows em inglês. “More info” é “Mais informações”.',
+          },
+          {
+            image: 'avisoWindows2',
+            alt: 'O mesmo aviso depois de More info: nome do instalador, editor desconhecido e os botões Run anyway e Don’t run.',
+            caption: '“Run anyway” é “Executar assim mesmo”. O editor aparece como desconhecido porque o app não é assinado.',
+          },
         ],
         notes: [
           'Se o aviso for do <strong>Controle Inteligente de Aplicativos</strong> (Windows 11), não há como liberar só este app. Dá para desligar esse recurso, mas isso reduz a proteção do computador todo. Se não quiser fazer isso, não instale.',
@@ -191,25 +209,31 @@ export default {
       },
       {
         name: 'macOS',
-        see: 'um aviso de que o Mac não conseguiu verificar o app, e ele não abre.',
+        see: 'um aviso de que o “Felixo AI Core” está danificado e não pode ser aberto. O arquivo não está estragado: o Mac diz isso porque o app ainda não é assinado.',
         steps: [
           'Abra o arquivo .dmg e arraste o app para <strong>Aplicativos</strong>.',
-          'Tente abrir o app e feche o aviso.',
-          'Abra o menu Apple, <strong>Ajustes do Sistema</strong>, <strong>Privacidade e Segurança</strong>.',
-          'Em <strong>Segurança</strong>, clique em <strong>Abrir</strong>, se aparecer, e depois em <strong>Abrir Mesmo Assim</strong>. O botão fica disponível por cerca de uma hora.',
-          'Digite sua senha e clique em <strong>OK</strong>. Depois disso, o app abre com dois cliques.',
+          'Tente abrir o app. No aviso, clique em <strong>Cancelar</strong>, e não em mover para o Lixo.',
+          'Abra o <strong>Terminal</strong>: aperte Command + Espaço, digite Terminal e aperte Enter.',
+          {
+            text: 'Cole a linha abaixo e aperte Enter. Ela tira, só deste app, a marca de “baixado da internet”. Se não aparecer nenhuma mensagem, deu certo.',
+            code: 'xattr -dr com.apple.quarantine "/Applications/Felixo AI Core.app"',
+          },
+          'Abra o app de novo.',
         ],
-        extra: {
-          summary: 'O Mac diz que o app está danificado?',
-          text: 'Se você baixou daqui, abra o Terminal, cole a linha abaixo e aperte Enter. Ela tira, só deste app, a marca de “baixado da internet”.',
-          code: 'xattr -dr com.apple.quarantine "/Applications/Felixo AI Core.app"',
-        },
-        notes: ['Ao instalar uma versão nova, pode ser preciso repetir os passos.'],
+        shots: [
+          {
+            image: 'avisoMac',
+            alt: 'Aviso do macOS, em inglês: “Felixo AI Core” is damaged and can’t be opened, com os botões Move to Trash e Cancel.',
+            caption: 'Num Mac em inglês. “Cancel” é “Cancelar”.',
+          },
+        ],
+        notes: [
+          'Rode o comando só num app baixado desta página ou do GitHub do projeto: ele desliga essa verificação para o app.',
+          'Para este aviso, o botão “Abrir Mesmo Assim” de Privacidade e Segurança não aparece.',
+          'Ao instalar uma versão nova, repita os passos.',
+        ],
         sources: [
-          [
-            'Apple: abrir app de desenvolvedor desconhecido',
-            'https://support.apple.com/pt-br/guide/mac-help/mh40616/mac',
-          ],
+          ['Apple: abrir apps com segurança', 'https://support.apple.com/pt-br/102445'],
         ],
       },
       {

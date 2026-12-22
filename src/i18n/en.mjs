@@ -173,12 +173,12 @@ export default {
     systems: [
       {
         name: 'Windows',
-        see: 'a blue screen saying “Windows protected your PC”.',
+        see: 'Edge may hold the download, and Windows may show a blue screen saying “Windows protected your PC”.',
         steps: [
           'If Edge holds the download, saying the file isn’t commonly downloaded, open your downloads (Ctrl + J) and click <strong>Keep</strong>.',
           'Open the file you downloaded.',
-          'On the warning screen, click <strong>More info</strong>.',
-          'Click <strong>Run anyway</strong> and follow the installer.',
+          'If the blue screen shows up, click <strong>More info</strong>.',
+          'Click <strong>Run anyway</strong>. Then follow the installer.',
         ],
         shots: [
           {

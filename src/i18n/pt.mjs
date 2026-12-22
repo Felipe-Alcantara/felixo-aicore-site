@@ -168,12 +168,12 @@ export default {
     systems: [
       {
         name: 'Windows',
-        see: 'uma tela azul com o aviso “Windows protegeu seu computador”.',
+        see: 'o Edge pode segurar o download, e o Windows pode mostrar uma tela azul com “Windows protegeu seu computador”.',
         steps: [
           'Se o Edge segurar o download, dizendo que o arquivo não é baixado com frequência, abra os downloads (Ctrl + J) e clique em <strong>Manter</strong>.',
           'Abra o arquivo que você baixou.',
-          'Na tela do aviso, clique em <strong>Mais informações</strong>.',
-          'Clique em <strong>Executar assim mesmo</strong> e siga o instalador.',
+          'Se aparecer a tela azul, clique em <strong>Mais informações</strong>.',
+          'Clique em <strong>Executar assim mesmo</strong>. Depois, siga o instalador.',
         ],
         shots: [
           {

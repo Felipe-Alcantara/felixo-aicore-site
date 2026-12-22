@@ -43,7 +43,8 @@ for (const page of pages) {
 
 if (process.argv.includes('--external')) {
   for (const href of external) {
-    const response = await fetch(href, { redirect: 'follow' }).catch((error) => error);
+    // Sem prazo, um servidor que não responde trava a conferência.
+    const response = await fetch(href, { signal: AbortSignal.timeout(15000) }).catch((error) => error);
     const status = response.status ?? response.message;
     console.log(status, href);
     if (status !== 200) broken.push(`externo ${status}: ${href}`);

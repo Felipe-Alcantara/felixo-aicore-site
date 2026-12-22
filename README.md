@@ -28,6 +28,9 @@ npm run check:links -- --external  # e os de fora
     --jq '.[].assets[] | select(.name | test("\\.(exe|dmg|AppImage|deb)$")) | "\(.name | sub("^.*-(?<s>win|mac|linux)-.*$"; "\(.s)")) \(.download_count)"' \
     | awk '{ total[$1] += $2 } END { for (s in total) print s, total[s] }'
   ```
+- Primeira abertura: passos e capturas `aviso-*.png` conferidos em máquinas limpas
+  (v0.1.701, macOS 15 e 26, Windows 11 e Server 2025). Se a assinatura do app mudar,
+  o aviso muda: teste de novo antes de mexer no texto.
 - Capturas: `src/assets/`, tiradas do app instalado com um perfil de demonstração.
 
 Licença MIT.

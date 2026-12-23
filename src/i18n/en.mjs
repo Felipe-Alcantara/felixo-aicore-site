@@ -123,8 +123,8 @@ export default {
         'Windows 10 or 11 (64-bit), macOS 13 or newer on a Mac with an Apple chip, or Linux (x86-64 or ARM64).',
       ],
       [
-        'Portuguese first',
-        'The app is mostly in Portuguese today. The English translation is partial, and the user guide is in Portuguese.',
+        'English or Portuguese',
+        'You choose the language the first time you open the app. The user guide is in Portuguese for now.',
       ],
       [
         'Your data',

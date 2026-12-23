@@ -6,7 +6,7 @@ GitHub Pages por `.github/workflows/deploy.yml`.
 ```bash
 npm ci
 npm run dev
-npm test          # detecção de sistema e escolha do instalador
+npm test          # detecção de sistema, escolha do instalador e vídeo do topo
 npm run build
 npm run check:links              # links internos do dist/
 npm run check:links -- --external  # e os de fora
@@ -31,6 +31,10 @@ npm run check:links -- --external  # e os de fora
 - Primeira abertura: passos e capturas `aviso-*.png` conferidos em máquinas limpas
   (v0.1.701, macOS 15 e 26, Windows 11 e Server 2025). Se a assinatura do app mudar,
   o aviso muda: teste de novo antes de mexer no texto.
-- Capturas: `src/assets/`, tiradas do app instalado com um perfil de demonstração.
+- Telas do app: `src/assets/` (`topo-*`, `leitura-*`, `agente-*`), em português e em inglês, gravadas no app
+  real com um projeto fictício. O roteiro está no repositório do app, em
+  [`docs/divulgacao/MIDIA.md`](https://github.com/Felipe-Alcantara/Felixo-AI-Core/blob/main/docs/divulgacao/MIDIA.md).
+- Vídeo do topo: só baixa quando aparece na tela, em 480p no celular. Com menos movimento ou economia de
+  dados ligados, fica o poster, e um botão toca ou pausa (`src/scripts/loop.mjs`).
 
 Licença MIT.

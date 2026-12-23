@@ -37,9 +37,11 @@ export default {
     macIntel:
       'Este Mac parece ter processador Intel. Ainda não há versão para ele, só para Mac com chip Apple.',
     shotAlt:
-      'Tela do Felixo AI Core: dois agentes, Claude e Codex, em blocos lado a lado no canvas, ligados a uma nota com a pauta.',
+      'Canvas do Felixo AI Core: uma nota com o pedido, três agentes (Claude, Gemini e Codex) trabalhando, o site que eles montaram e um cartaz.',
+    pauseVideo: 'Pausar o vídeo',
+    playVideo: 'Ver o vídeo',
   },
-  shotNote: 'Captura do próprio app, com um projeto de demonstração.',
+  shotNote: 'Telas do app real. O projeto e as respostas dos agentes são exemplos.',
   features: {
     title: 'O que dá para fazer',
     items: [
@@ -78,15 +80,15 @@ export default {
         image: 'leitura',
         caption:
           'Leitura: a resposta do agente aparece como texto formatado, sem sair do app.',
-        alt: 'Aba Leitura do Felixo AI Core mostrando a resposta de um agente em texto formatado, em lista numerada.',
+        alt: 'Aba Leitura do Felixo AI Core com a resposta de um agente em texto formatado: três posts, para quarta, sexta e sábado.',
       },
       {
         image: 'agente',
         caption: 'Ao criar um agente, você escolhe a ferramenta de IA e a conta.',
-        alt: 'Janela de criação de agente do Felixo AI Core, com a escolha da ferramenta de IA e da conta.',
+        alt: 'Criação de agente no Felixo AI Core, com a lista de ferramentas aberta: Claude, Codex, Gemini, Antigravity e OpenCode.',
       },
     ],
-    note: 'Capturas do próprio app, com um projeto de demonstração.',
+    note: 'Telas do app real, com um projeto e respostas de exemplo.',
   },
   steps: {
     title: 'Como começar',

@@ -37,10 +37,11 @@ export default {
     macIntel:
       'This Mac seems to have an Intel processor. There is no version for it yet, only for Macs with an Apple chip.',
     shotAlt:
-      'Felixo AI Core screen: two agents, Claude and Codex, in blocks side by side on the canvas, connected to a note with the plan.',
+      'Felixo AI Core canvas: a note with the brief, three agents (Claude, Gemini and Codex) working, the website they built and a poster.',
+    pauseVideo: 'Pause the video',
+    playVideo: 'Watch the video',
   },
-  shotNote:
-    'A real screenshot with a demo project. The app is shown in Portuguese, its main language today.',
+  shotNote: 'Real app screens. The project and the agents’ answers are samples.',
   features: {
     title: 'What you can do',
     items: [
@@ -79,15 +80,15 @@ export default {
         image: 'leitura',
         caption:
           'Reading view: the agent answer shows up as formatted text, inside the app.',
-        alt: 'Felixo AI Core reading tab showing an agent answer as formatted text, in a numbered list.',
+        alt: 'Felixo AI Core Reading tab with an agent answer as formatted text: three posts, for Wednesday, Friday and Saturday.',
       },
       {
         image: 'agente',
         caption: 'When you create an agent, you pick the AI tool and the account.',
-        alt: 'Felixo AI Core window to create an agent, with the choice of AI tool and account.',
+        alt: 'Creating an agent in Felixo AI Core, with the list of tools open: Claude, Codex, Gemini, Antigravity and OpenCode.',
       },
     ],
-    note: 'Real screenshots with a demo project. The app is shown in Portuguese.',
+    note: 'Real app screens, with a sample project and sample answers.',
   },
   steps: {
     title: 'Get started',

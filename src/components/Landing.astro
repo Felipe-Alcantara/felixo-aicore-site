@@ -2,9 +2,16 @@
 import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import symbol from '../assets/symbol.png';
-import canvas from '../assets/canvas.png';
-import leitura from '../assets/leitura.png';
-import agente from '../assets/agente.png';
+import posterPt from '../assets/topo-pt.webp';
+import posterEn from '../assets/topo-en.webp';
+import videoPt from '../assets/topo-pt.mp4';
+import videoEn from '../assets/topo-en.mp4';
+import videoSmallPt from '../assets/topo-pt-480.mp4';
+import videoSmallEn from '../assets/topo-en-480.mp4';
+import leituraPt from '../assets/leitura-pt.webp';
+import leituraEn from '../assets/leitura-en.webp';
+import agentePt from '../assets/agente-pt.webp';
+import agenteEn from '../assets/agente-en.webp';
 import avisoEdge from '../assets/aviso-edge.png';
 import avisoMac from '../assets/aviso-mac.png';
 import avisoWindows1 from '../assets/aviso-windows-1.png';
@@ -12,12 +19,16 @@ import avisoWindows2 from '../assets/aviso-windows-2.png';
 import { API_URL, formatSize, LATEST_URL, pickAssets, REPO_URL } from '../scripts/platform.mjs';
 
 const { t } = Astro.props;
-const shots = { leitura, agente };
+// As telas do app aparecem no idioma da página.
+const { poster, video, videoSmall, ...shots } =
+  t.lang === 'en'
+    ? { poster: posterEn, video: videoEn, videoSmall: videoSmallEn, leitura: leituraEn, agente: agenteEn }
+    : { poster: posterPt, video: videoPt, videoSmall: videoSmallPt, leitura: leituraPt, agente: agentePt };
 // Capturas dos avisos, tiradas em máquinas limpas.
 const warnings = { avisoEdge, avisoMac, avisoWindows1, avisoWindows2 };
 // Clicar na captura abre o arquivo grande: no celular dá para aproximar.
 const full = async (src) => (await getImage({ src, width: src.width, format: 'webp' })).src;
-const canvasFull = await full(canvas);
+const posterFull = await full(poster);
 const warningsFull = Object.fromEntries(
   await Promise.all(Object.entries(warnings).map(async ([name, src]) => [name, await full(src)])),
 );
@@ -128,19 +139,43 @@ const version =
       </div>
       <p class="mt-4 text-sm text-muted">{t.hero.note}</p>
 
-      <figure class="mt-10 sm:mt-14">
-        <a href={canvasFull} class="block rounded-xl shadow-[0_0_80px_rgba(255,255,255,0.10)]">
+      <figure class="mt-10 sm:mt-14" data-loop>
+        <a
+          href={posterFull}
+          class="relative block overflow-hidden rounded-xl border border-line shadow-[0_0_80px_rgba(255,255,255,0.10)]"
+        >
           <Image
-            src={canvas}
+            src={poster}
             alt={t.hero.shotAlt}
-            widths={[480, 800, 1152, 1600, canvas.width]}
+            widths={[480, 800, 1152, 1600, poster.width]}
             sizes="(min-width: 1152px) 1088px, 100vw"
             loading="eager"
             fetchpriority="high"
-            class="h-auto w-full rounded-xl border border-line"
+            class="h-auto w-full"
           />
+          {/* Sem JavaScript, fica só o poster: a preferência por menos movimento é lida no script. */}
+          <video
+            class="absolute inset-0 h-full w-full opacity-0 transition-opacity duration-300"
+            muted
+            loop
+            playsinline
+            preload="none"
+            tabindex="-1"
+            aria-hidden="true"
+          >
+            <source src={videoSmall} type="video/mp4" media="(max-width: 640px)" />
+            <source src={video} type="video/mp4" />
+          </video>
         </a>
-        <figcaption class="mt-3 text-sm text-muted">{t.shotNote}</figcaption>
+        <div class="mt-3 flex flex-col items-center gap-3 sm:flex-row sm:justify-between sm:text-left">
+          <figcaption class="text-sm text-muted">{t.shotNote}</figcaption>
+          <button
+            type="button"
+            hidden
+            class="min-h-11 shrink-0 rounded-lg border border-line px-4 text-sm hover:bg-surface-2"
+            data-pause={t.hero.pauseVideo}
+            data-play={t.hero.playVideo}></button>
+        </div>
       </figure>
     </section>
 
@@ -396,4 +431,10 @@ const version =
 
 <script>
   import '../scripts/download.mjs';
+  import { setupLoop } from '../scripts/loop.mjs';
+
+  setupLoop(document.querySelector('[data-loop]'), {
+    reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
+    saveData: Boolean(navigator.connection?.saveData),
+  });
 </script>

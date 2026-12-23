@@ -211,28 +211,29 @@ export default {
       },
       {
         name: 'macOS',
-        see: 'um aviso de que o “Felixo AI Core” está danificado e não pode ser aberto. O arquivo não está estragado: o Mac diz isso porque o app ainda não é assinado.',
+        see: 'o aviso “O Item Felixo AI Core Não Foi Aberto”. O Mac mostra isso porque o app não tem o certificado pago da Apple. Você libera uma vez só.',
         steps: [
           'Abra o arquivo .dmg e arraste o app para <strong>Aplicativos</strong>.',
-          'Tente abrir o app. No aviso, clique em <strong>Cancelar</strong>, e não em mover para o Lixo.',
-          'Abra o <strong>Terminal</strong>: aperte Command + Espaço, digite Terminal e aperte Enter.',
-          {
-            text: 'Cole a linha abaixo e aperte Enter. Ela tira, só deste app, a marca de “baixado da internet”. Se não aparecer nenhuma mensagem, deu certo.',
-            code: 'xattr -dr com.apple.quarantine "/Applications/Felixo AI Core.app"',
-          },
-          'Abra o app de novo.',
+          'Abra o app. No aviso, clique em <strong>OK</strong>, e não em Mover para o Lixo.',
+          'Abra <strong>Ajustes do Sistema</strong>, clique em <strong>Privacidade e Segurança</strong> e role até <strong>Segurança</strong>.',
+          'Clique em <strong>Abrir Mesmo Assim</strong>, confirme em <strong>Abrir Mesmo Assim</strong> de novo e digite a senha de administrador do Mac.',
         ],
         shots: [
           {
             image: 'avisoMac',
-            alt: 'Aviso do macOS, em inglês: “Felixo AI Core” is damaged and can’t be opened, com os botões Move to Trash e Cancel.',
-            caption: 'Num Mac em inglês. “Cancel” é “Cancelar”.',
+            alt: 'Aviso do macOS: O Item Felixo AI Core Não Foi Aberto, com os botões Mover para o Lixo e OK.',
+            caption: 'O aviso no macOS. Clique em “OK”.',
+          },
+          {
+            image: 'abrirMac',
+            alt: 'Ajustes do Sistema, seção Segurança: o app Felixo AI Core foi bloqueado para proteger o Mac, com o botão Abrir Mesmo Assim.',
+            caption: 'Em Privacidade e Segurança, no fim da página.',
           },
         ],
         notes: [
-          'Rode o comando só num app baixado desta página ou do GitHub do projeto: ele desliga essa verificação para o app.',
-          'Para este aviso, o botão “Abrir Mesmo Assim” de Privacidade e Segurança não aparece.',
-          'Ao instalar uma versão nova, repita os passos.',
+          'Libere só um app baixado desta página ou do GitHub do projeto.',
+          'As versões novas chegam pelo próprio app. Depois de cada uma, o Mac pede a senha do seu usuário para “felixo-ai-core Safe Storage”: clique em <strong>Permitir Sempre</strong>.',
+          'Já usava o app no Mac antes de 23/12/2026? Baixe o .dmg mais uma vez e arraste por cima: a atualização pelo app não funcionava nas versões antigas.',
         ],
         sources: [
           ['Apple: abrir apps com segurança', 'https://support.apple.com/pt-br/102445'],

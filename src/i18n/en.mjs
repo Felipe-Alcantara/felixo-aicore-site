@@ -215,28 +215,29 @@ export default {
       },
       {
         name: 'macOS',
-        see: 'a warning that “Felixo AI Core” is damaged and can’t be opened. The file is not broken: your Mac says this because the app is not signed yet.',
+        see: 'the warning “Felixo AI Core” Not Opened. Your Mac shows it because the app doesn’t have Apple’s paid certificate. You allow it only once.',
         steps: [
           'Open the .dmg file and drag the app to <strong>Applications</strong>.',
-          'Try to open the app. On the warning, click <strong>Cancel</strong>, not Move to Trash.',
-          'Open <strong>Terminal</strong>: press Command + Space, type Terminal and press Return.',
-          {
-            text: 'Paste the line below and press Return. It removes the “downloaded from the internet” mark from this app only. No message means it worked.',
-            code: 'xattr -dr com.apple.quarantine "/Applications/Felixo AI Core.app"',
-          },
-          'Open the app again.',
+          'Open the app. On the warning, click <strong>Done</strong>, not Move to Trash.',
+          'Open <strong>System Settings</strong>, click <strong>Privacy & Security</strong> and scroll to <strong>Security</strong>.',
+          'Click <strong>Open Anyway</strong>, confirm <strong>Open Anyway</strong> again and enter your Mac’s administrator password.',
         ],
         shots: [
           {
             image: 'avisoMac',
-            alt: 'macOS warning: “Felixo AI Core” is damaged and can’t be opened, with the Move to Trash and Cancel buttons.',
-            caption: 'The warning on macOS. Click “Cancel”.',
+            alt: 'macOS warning: “Felixo AI Core” Not Opened, with the Move to Trash and Done buttons.',
+            caption: 'The warning on macOS. Click “Done”.',
+          },
+          {
+            image: 'abrirMac',
+            alt: 'System Settings, Security section: “Felixo AI Core” was blocked to protect your Mac, with the Open Anyway button.',
+            caption: 'In Privacy & Security, near the end of the page.',
           },
         ],
         notes: [
-          'Run the command only on an app downloaded from this page or from the project on GitHub: it turns this check off for the app.',
-          'For this warning, the “Open Anyway” button in Privacy & Security does not show up.',
-          'When you install a new version, repeat the steps.',
+          'Allow only an app downloaded from this page or from the project on GitHub.',
+          'New versions arrive through the app itself. After each one, your Mac asks for your user password for “felixo-ai-core Safe Storage”: click <strong>Always Allow</strong>.',
+          'Were you already using the app on a Mac before December 23, 2026? Download the .dmg once more and drag it over: updating through the app didn’t work in older versions.',
         ],
         sources: [['Apple: safely open apps', 'https://support.apple.com/en-us/102445']],
       },

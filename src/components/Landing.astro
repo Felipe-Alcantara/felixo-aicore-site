@@ -13,7 +13,10 @@ import leituraEn from '../assets/leitura-en.webp';
 import agentePt from '../assets/agente-pt.webp';
 import agenteEn from '../assets/agente-en.webp';
 import avisoEdge from '../assets/aviso-edge.png';
-import avisoMac from '../assets/aviso-mac.png';
+import avisoMacPt from '../assets/aviso-mac-pt.png';
+import avisoMacEn from '../assets/aviso-mac-en.png';
+import abrirMacPt from '../assets/abrir-mac-pt.png';
+import abrirMacEn from '../assets/abrir-mac-en.png';
 import avisoWindows1 from '../assets/aviso-windows-1.png';
 import avisoWindows2 from '../assets/aviso-windows-2.png';
 import { API_URL, formatSize, LATEST_URL, pickAssets, REPO_URL } from '../scripts/platform.mjs';
@@ -24,8 +27,10 @@ const { poster, video, videoSmall, ...shots } =
   t.lang === 'en'
     ? { poster: posterEn, video: videoEn, videoSmall: videoSmallEn, leitura: leituraEn, agente: agenteEn }
     : { poster: posterPt, video: videoPt, videoSmall: videoSmallPt, leitura: leituraPt, agente: agentePt };
-// Capturas dos avisos, tiradas em máquinas limpas.
-const warnings = { avisoEdge, avisoMac, avisoWindows1, avisoWindows2 };
+// Capturas dos avisos, tiradas em máquinas limpas. As do Mac seguem o idioma da página.
+const macWarnings =
+  t.lang === 'en' ? { avisoMac: avisoMacEn, abrirMac: abrirMacEn } : { avisoMac: avisoMacPt, abrirMac: abrirMacPt };
+const warnings = { avisoEdge, ...macWarnings, avisoWindows1, avisoWindows2 };
 // Clicar na captura abre o arquivo grande: no celular dá para aproximar.
 const full = async (src) => (await getImage({ src, width: src.width, format: 'webp' })).src;
 const posterFull = await full(poster);
